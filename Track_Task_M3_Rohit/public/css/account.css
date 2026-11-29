@@ -1,5 +1,5 @@
 
-/* Track Task - Team CTRL - Milestone 3 */
+/* Track Task - Team CTRL - Milestone 4 */
 /* Login and Registration Styling */
 /* Uses the team's shared theme.css */
 
@@ -37,7 +37,6 @@
     max-width: 1120px;
     margin: 2rem auto;
     padding: 0 1.25rem;
-
     display: grid;
     grid-template-columns: minmax(225px, 1fr) minmax(0, 2fr);
     gap: 1.5rem;
@@ -91,7 +90,7 @@
     padding: 0 0.4rem;
 }
 
-/* Two-column layout comes from theme.css */
+/* Form Fields */
 .account-field {
     min-width: 0;
 }
@@ -124,7 +123,7 @@
     accent-color: var(--blue);
 }
 
-/* Validation */
+/* Validation Feedback */
 .account-field .error {
     display: block;
     margin-top: 0.45rem;
@@ -133,6 +132,17 @@
 
 .account-field input[aria-invalid="true"] {
     border: 2px solid var(--danger);
+}
+
+/* Milestone 4: Inline Errors */
+.account-field .account-validation-error {
+    margin-top: 0.45rem;
+}
+
+/* Visible keyboard focus for invalid fields */
+.account-field input[aria-invalid="true"]:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
 }
 
 /* Buttons */
@@ -150,7 +160,7 @@
     padding: 1.5rem;
 }
 
-/* Responsive Layout */
+/* Mobile Layout */
 @media (max-width: 760px) {
     .account-layout {
         grid-template-columns: 1fr;
