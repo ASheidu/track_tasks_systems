@@ -43,6 +43,10 @@ require __DIR__ . '/../includes/workspace.php';
 <section aria-labelledby="overview-title">
     <h2 id="overview-title">Task overview</h2>
 
+    <p class="muted">
+        Overdue tasks may also be counted as In Progress.
+    </p>
+
     <dl class="dashboard-stats">
         <div class="panel<?= $overdue > 0 ? ' dashboard-alert' : '' ?>">
             <dt>Overdue</dt>
