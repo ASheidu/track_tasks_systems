@@ -516,7 +516,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </main>
 
 <footer class="account-footer">
-    Track Task | CSCI 426 | Milestone 3
+    Track Task | CSCI 426 
 </footer>
 
 </body>
