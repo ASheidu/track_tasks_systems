@@ -56,3 +56,10 @@
     .advanced-grid { grid-template-columns: 1fr; }
     .task-editor { padding: 1rem; }
 }
+
+/* Milestone 4: clear validation feedback and table scrolling guidance. */
+.task-editor [aria-invalid="true"] { border: 2px solid #991b1b; }
+.task-field-error { color: #991b1b; font-weight: 600; margin: .35rem 0 0; }
+.task-scroll-hint { color: #475569; padding: .75rem 1.2rem; margin: 0; font-size: .9375rem; }
+.task-scroll-hint[hidden] { display: none; }
+.task-error-summary a { text-decoration: underline; }
