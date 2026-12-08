@@ -80,6 +80,14 @@ $categoryQuery = $db->prepare('SELECT DISTINCT category FROM tasks
     WHERE user_id = ? AND category <> ? ORDER BY category');
 $categoryQuery->execute([$userId, '']);
 $categories = $categoryQuery->fetchAll(PDO::FETCH_COLUMN);
+// Distinguish an empty task list from a search with no matches.
+$hasActiveFilters = false;
+foreach ($filters as $value) {
+    if ($value !== '') {
+        $hasActiveFilters = true;
+        break;
+    }
+}
 $hasAdvancedFilters = $filters['priority'] !== '' || $filters['due_date'] !== '';
 $firstError = $errors ? array_key_first($errors) : '';
 
@@ -105,7 +113,7 @@ require __DIR__ . '/../includes/workspace.php';
 <dialog open class="task-editor" id="task-form" aria-labelledby="form-title">
     <h2 id="form-title"><?= $mode === 'edit' ? 'Edit Task' : 'Add Task' ?></h2>
     <?php if ($errors): ?>
-        <div class="error" role="alert">
+        <div class="error task-error-summary" role="alert">
             <strong>Check these fields:</strong>
             <ul><?php foreach ($errors as $field => $message): ?>
                 <li><a href="#task-<?= h($field) ?>"><?= h($message) ?></a></li>
@@ -162,7 +170,7 @@ require __DIR__ . '/../includes/workspace.php';
                 <?php if ($field === 'tags'): ?><small id="tag-help">Separate tags with commas. Up to 10 tags.</small><?php endif; ?>
                 <?php if ($field === 'category'): ?><small id="category-help">Choose a saved category or type a new one. This field is optional.</small><?php endif; ?>
                 <?php if ($field === 'due_date'): ?><small id="date-help">Past dates are allowed. Unfinished tasks become overdue after their due date.</small><?php endif; ?>
-                <?php if (isset($errors[$field])): ?><p id="error-<?= $field ?>"><?= h($errors[$field]) ?></p><?php endif; ?>
+                <?php if (isset($errors[$field])): ?><p class="task-field-error" id="error-<?= $field ?>"><?= h($errors[$field]) ?></p><?php endif; ?>
             </div>
         <?php endforeach; ?>
         <div class="row full"><button type="submit">Save Task</button><a href="tasks.php">Cancel</a></div>
@@ -212,10 +220,15 @@ require __DIR__ . '/../includes/workspace.php';
     <div class="row split list-heading">
         <div><h2 id="list-title">Your tasks <span class="count-pill"><?= count($tasks) ?></span></h2>
         <p class="muted">Your work, one task at a time.</p></div>
-        <p class="results-count" role="status"><?= count($tasks) ?> task(s) match your current filters.</p>
+        <p class="results-count" role="status">
+            <?php if ($filterError !== ''): ?>Correct the filters to view your tasks.
+            <?php elseif ($hasActiveFilters): ?><?= count($tasks) ?> task(s) match your filters.
+            <?php else: ?><?= count($tasks) ?> task(s) in your list.<?php endif; ?>
+        </p>
     </div>
     <?php if ($tasks): ?>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Results table, scrollable on small screens">
+        <p class="task-scroll-hint" id="task-scroll-help">Scroll horizontally to view all columns and task actions. Keyboard users can focus the table area and use the arrow keys.</p>
+        <div class="table-wrap" id="task-table-region" tabindex="0" role="region" aria-label="Task results" aria-describedby="task-scroll-help">
             <table class="task-table">
                 <caption class="visually-hidden">Your tasks with dates, priorities, statuses, and actions</caption>
                 <thead><tr><th scope="col">Task</th><th scope="col">Due date</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
@@ -250,7 +263,19 @@ require __DIR__ . '/../includes/workspace.php';
                 </tbody>
             </table>
         </div>
-    <?php elseif ($filterError === ''): ?><div class="task-empty"><h3>No tasks to show</h3><p>Clear your filters or add your first task.</p><a class="button" href="tasks.php?mode=add#task-form">Add Task</a></div><?php endif; ?>
+    <?php elseif ($filterError === ''): ?>
+        <div class="task-empty">
+            <?php if ($hasActiveFilters): ?>
+                <h3>No tasks match your filters</h3>
+                <p>Try another search or clear your filters to see your task list.</p>
+                <a class="button" href="tasks.php">Clear filters</a>
+            <?php else: ?>
+                <h3>You have not added any tasks yet</h3>
+                <p>Add your first task to start organizing your work.</p>
+                <a class="button" href="tasks.php?mode=add#task-form">Add Task</a>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
 </section>
 <script src="js/tasks-ui.js" defer></script>
 <?php require __DIR__ . '/../includes/workspace-end.php'; ?>
