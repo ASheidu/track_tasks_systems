@@ -164,7 +164,9 @@ authentication and security testing.
 - Updated both footers to "Track Task | CSCI 426".
 - Verified the updated footers in the local browser.
 - Committed the changes to the m4-amrit-accounts branch.
-- Pushed the changes to GitHub Pull Request #8.
+- Pushed the changes through GitHub Pull Request #8.
+- Confirmed that both updated footers appear
+  on the live Render website.
 
 ## Security Features Implemented
 
@@ -182,8 +184,9 @@ authentication and security testing.
 - Database access uses prepared SQL statements.
 - SQL queries use parameterized placeholders.
 - The application uses a dedicated MySQL user.
-- Database permissions are limited to SELECT,
-  INSERT, UPDATE, and DELETE on the track_task database.
+- The local database account was configured with
+  SELECT, INSERT, UPDATE, and DELETE permissions
+  on the track_task database.
 
 ### Session Security
 
@@ -225,7 +228,7 @@ ChatGPT was used to review account-form usability
 and suggest improvements.
 
 A recommendation was to replace popup alerts with
-inline validation messages.
+inline validation messages and improve focus behavior.
 
 This recommendation was incorporated into the account
 forms to help users identify and correct mistakes
@@ -247,13 +250,19 @@ successfully with the integrated Dashboard.
 
 Tool: Lighthouse in Microsoft Edge
 
+Environment: Localhost
+
 Registration:
 - Accessibility score: 100/100
 - Local browser audit
+- Reported desktop device mode
+- Evidence: M4_Amrit_Test_Evidence/registration_lighthouse_100.png
 
 Login:
 - Accessibility score: 100/100
 - Local browser audit
+- Reported desktop device mode
+- Evidence: M4_Amrit_Test_Evidence/login_lighthouse_100.png
 
 Manual checks:
 - Registration keyboard navigation
@@ -281,47 +290,103 @@ Milestone 4 changes include:
 - account.css validation styles
 - login.php footer update
 - register.php footer update
+- AUTH_TESTS.md documentation update
+- AMRIT_M4_REFLECTION.md individual reflection
+- Two Lighthouse accessibility screenshots
 
-The changes have been committed and pushed
-to the individual Milestone 4 branch.
+All changes were committed and pushed to the
+m4-amrit-accounts branch.
 
-Integration into the shared main branch
-must be confirmed before final submission.
+Pull Request #8 was successfully merged into
+the shared main branch on December 8, 2026.
+
+## Individual Reflection
+
+My Milestone 4 individual reflection is completed
+and included in the project repository.
+
+File:
+AMRIT_M4_REFLECTION.md
+
+The reflection discusses:
+- My Login, Registration, and Logout contributions.
+- Improvements to form usability and accessibility.
+- Security and validation testing.
+- Challenges encountered during development.
+- What I learned throughout the project.
+- Improvements I would make in the future.
+
+## Live Deployment Verification
+
+Deployment URL:
+https://track-task-m3.onrender.com
+
+### Checks Confirmed
+
+- The live website loads.
+- The Login page opens successfully.
+- The Registration page opens successfully.
+- The Login footer displays "Track Task | CSCI 426".
+- The Registration footer displays "Track Task | CSCI 426".
+
+These checks confirm that the updated account-page
+footers are visible on the deployed website.
+
+### Verification Still Needed
+
+The complete authentication flow has not yet been
+independently reverified on the final deployed version.
+
+The remaining deployment checks include:
+- Successful Registration on Render.
+- Successful Login using the deployed database.
+- Dashboard navigation after Login.
+- Logout from the deployed application.
+- Protected-page access after Logout.
+- Inline validation behavior on the deployed version.
+
+These tests were completed locally but should also
+be verified against the final deployed application.
 
 ## Remaining Milestone 4 Verification
 
-- Repeat account functionality tests on
-  the final deployed application.
-- Verify the latest account changes after
-  integration into the shared main branch.
-- Complete any remaining manual accessibility checks.
-- Perform further browser/device testing if required.
-- Organize final screenshots and testing evidence.
-- Complete the individual reflection.
-- Help the group prepare final documentation
-  and presentation materials.
+- Complete final live authentication testing on Render.
+- Confirm any remaining manual accessibility requirements.
+- Perform additional physical-device testing if required.
+- Organize representative Login and Registration
+  validation screenshots for the final documentation.
+- Confirm that Rohit includes my authentication
+  testing report, reflection, and Lighthouse evidence.
+- Help prepare the final team presentation.
 
 ## Conclusion
 
-The Track Task account module has passed local
-tests covering Registration, Login, Logout,
-duplicate-account validation, incorrect credentials,
-protected-page access control, server-side password
-validation, and invalid CSRF token rejection.
+The Track Task account module passed local tests
+covering Registration, Login, Logout, duplicate-account
+validation, incorrect credentials, protected-page
+access control, server-side password validation,
+and invalid CSRF token rejection.
 
 Milestone 4 improvements include inline validation,
 keyboard focus feedback, mobile layout checks,
 and updated account page footers.
 
 Both Registration and Login received Lighthouse
-Accessibility scores of 100/100.
+Accessibility scores of 100/100 in local audits.
 
 The earlier testing report also documents a
 successful 30-minute session-expiration test.
 
-The Milestone 4 changes have been committed and
-pushed to GitHub Pull Request #8.
+My updated authentication testing documentation,
+individual reflection, and Lighthouse screenshots
+have been added to GitHub.
 
-Final deployed-site verification, shared-branch
-integration confirmation, and documentation
-preparation remain before project submission.
+Pull Request #8 was merged into the shared main
+branch on December 8, 2026.
+
+The latest account-page footer changes have also
+been confirmed on the live website.
+
+Final live authentication testing, representative
+screenshots, and group documentation preparation
+remain before final submission.
